@@ -1,0 +1,2563 @@
+{
+  "threat_model": [
+    {
+      "field": "driver_name",
+      "role": "direct",
+      "comment": "ФИО водителя — прямое указание на человека"
+    },
+    {
+      "field": "driver_phone",
+      "role": "direct",
+      "comment": "телефон — прямой идентификатор, позволяет связаться"
+    },
+    {
+      "field": "driver_address",
+      "role": "direct",
+      "comment": "адрес проживания — прямой идентификатор"
+    },
+    {
+      "field": "driver_snils",
+      "role": "direct",
+      "comment": "СНИЛС — государственный идентификатор"
+    },
+    {
+      "field": "driver_inn",
+      "role": "direct",
+      "comment": "ИНН — налоговый идентификатор"
+    },
+    {
+      "field": "experience_years",
+      "role": "quasi",
+      "comment": "стаж в комбинации с городом сужает круг"
+    },
+    {
+      "field": "home_city",
+      "role": "quasi",
+      "comment": "город проживания"
+    },
+    {
+      "field": "license_class",
+      "role": "quasi",
+      "comment": "категория прав"
+    },
+    {
+      "field": "rating",
+      "role": "quasi",
+      "comment": "рейтинг водителя"
+    },
+    {
+      "field": "partner",
+      "role": "quasi",
+      "comment": "компания-партнёр"
+    },
+    {
+      "field": "rating",
+      "role": "sensitive",
+      "comment": "низкий рейтинг — репутационно чувствителен"
+    },
+    {
+      "field": "penalty_rub",
+      "role": "sensitive",
+      "comment": "штрафы за просрочку"
+    },
+    {
+      "field": "delayed",
+      "role": "sensitive",
+      "comment": "факт опоздания рейса"
+    }
+  ],
+  "field_entity_map": {
+    "driver_name": [
+      "PERSON"
+    ],
+    "driver_phone": [
+      "PHONE_NUMBER"
+    ],
+    "driver_address": [
+      "LOCATION"
+    ],
+    "driver_snils": [
+      "RU_SNILS"
+    ],
+    "driver_inn": [
+      "RU_INN"
+    ]
+  },
+  "injected_by_type": {
+    "PERSON": 90,
+    "PHONE_NUMBER": 90,
+    "LOCATION": 90,
+    "RU_SNILS": 90,
+    "RU_INN": 90
+  },
+  "injected_total": 450,
+  "presidio_available": true,
+  "presidio_error": null,
+  "detected_by_type": {
+    "PERSON": 143,
+    "PHONE_NUMBER": 90,
+    "RU_SNILS": 90,
+    "RU_INN": 90,
+    "LOCATION": 77
+  },
+  "evaluation": {
+    "injected_total": 450,
+    "detected_total": 432,
+    "missed_total": 18,
+    "detections_outside_injected_fields": 0,
+    "false_positives": 0,
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1": 0.9796,
+    "per_type": {
+      "LOCATION": {
+        "field": "driver_address",
+        "injected": 90,
+        "detected": 72,
+        "missed": 18,
+        "recall": 0.8,
+        "precision": 1.0,
+        "detections_outside": 0
+      },
+      "PERSON": {
+        "field": "driver_name",
+        "injected": 90,
+        "detected": 90,
+        "missed": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "detections_outside": 0
+      },
+      "PHONE_NUMBER": {
+        "field": "driver_phone",
+        "injected": 90,
+        "detected": 90,
+        "missed": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "detections_outside": 0
+      },
+      "RU_INN": {
+        "field": "driver_inn",
+        "injected": 90,
+        "detected": 90,
+        "missed": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "detections_outside": 0
+      },
+      "RU_SNILS": {
+        "field": "driver_snils",
+        "injected": 90,
+        "detected": 90,
+        "missed": 0,
+        "recall": 1.0,
+        "precision": 1.0,
+        "detections_outside": 0
+      }
+    },
+    "missed_examples": [
+      [
+        157,
+        "driver_address",
+        "г. клх Оленегорск (Якут.), ул. бул. Локомотивный, д. 23, кв. 245"
+      ],
+      [
+        236,
+        "driver_address",
+        "г. к. Сергиев Посад, ул. наб. Олега Кошевого, д. 78, кв. 133"
+      ],
+      [
+        276,
+        "driver_address",
+        "г. с. Петропавловск-Камчатский, ул. алл. Тенистая, д. 100, кв. 76"
+      ],
+      [
+        287,
+        "driver_address",
+        "г. клх Поронайск, ул. наб. Шолохова, д. 103, кв. 205"
+      ],
+      [
+        291,
+        "driver_address",
+        "г. ст. Набережные Челны, ул. ул. Ручейная, д. 16, кв. 219"
+      ],
+      [
+        306,
+        "driver_address",
+        "г. клх Заводоуковск, ул. ш. Павлика Морозова, д. 5, кв. 282"
+      ],
+      [
+        347,
+        "driver_address",
+        "г. клх Холмогоры, ул. пер. Советской Армии, д. 15, кв. 143"
+      ],
+      [
+        375,
+        "driver_address",
+        "г. клх Уварово, ул. наб. Береговая, д. 1, кв. 85"
+      ],
+      [
+        504,
+        "driver_address",
+        "г. к. Киров (Вятка), ул. ул. Тупиковая, д. 75, кв. 63"
+      ],
+      [
+        513,
+        "driver_address",
+        "г. клх Волхов, ул. наб. Плеханова, д. 96, кв. 115"
+      ]
+    ],
+    "unexpected_examples": [],
+    "unexpected_share_by_column": {}
+  },
+  "naive_baseline": {
+    "precision": 1.0,
+    "recall": 0.6,
+    "f1": 0.75,
+    "findings": 281,
+    "by_type": {
+      "PHONE_NUMBER": 101,
+      "RU_SNILS": 90,
+      "RU_INN": 90
+    },
+    "comment": "Наивный детектор «все сущности во всех полях» находит те же внедрённые PII, но даёт тысячи лишних срабатываний (даты, имена городов, названия компаний), поэтому precision падает. Привязка «поле → допустимые типы» поднимает precision без потери recall."
+  },
+  "masking": {
+    "replacements": 432,
+    "sample": [
+      {
+        "table": "drivers",
+        "column": "driver_name",
+        "row_index": 31,
+        "type": "PERSON",
+        "replacement": "<PERSON_1>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_name",
+        "row_index": 44,
+        "type": "PERSON",
+        "replacement": "<PERSON_2>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_name",
+        "row_index": 47,
+        "type": "PERSON",
+        "replacement": "<PERSON_3>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_name",
+        "row_index": 55,
+        "type": "PERSON",
+        "replacement": "<PERSON_4>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_name",
+        "row_index": 57,
+        "type": "PERSON",
+        "replacement": "<PERSON_5>"
+      }
+    ],
+    "second_pass_replacements": 18,
+    "second_pass_sample": [
+      {
+        "table": "drivers",
+        "column": "driver_address",
+        "row_index": 739,
+        "type": "LOCATION",
+        "replacement": "<LOCATION_MASKED>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_address",
+        "row_index": 291,
+        "type": "LOCATION",
+        "replacement": "<LOCATION_MASKED>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_address",
+        "row_index": 347,
+        "type": "LOCATION",
+        "replacement": "<LOCATION_MASKED>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_address",
+        "row_index": 581,
+        "type": "LOCATION",
+        "replacement": "<LOCATION_MASKED>"
+      },
+      {
+        "table": "drivers",
+        "column": "driver_address",
+        "row_index": 236,
+        "type": "LOCATION",
+        "replacement": "<LOCATION_MASKED>"
+      }
+    ],
+    "leftover_identical_values": 14892
+  },
+  "verification": {
+    "checked": 450,
+    "direct_matches": 0,
+    "remaining_examples": [],
+    "unchanged_field_values": [
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_name",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_phone",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_address",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_snils",
+        "unchanged_rows": 660
+      },
+      {
+        "table": "drivers",
+        "field": "driver_inn",
+        "unchanged_rows": 660
+      }
+    ],
+    "passed": false
+  }
+}

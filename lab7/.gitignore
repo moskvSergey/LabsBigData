@@ -1,0 +1,14 @@
+# ЛР-7. Данные не коммитим: только скрипт скачивания и ссылка на источник.
+data/
+work/cache/
+work/lancedb_data/
+*.npy
+*.parquet
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Отчёты и графики отчёта — маленькие, нужны README и тестам
+!work/*.json
+!work/figures/
+!work/figures/*.png

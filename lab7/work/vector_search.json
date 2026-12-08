@@ -1,0 +1,153 @@
+{
+  "table": "t_512",
+  "rows": 400,
+  "dim": 512,
+  "queries": 30,
+  "k": 5,
+  "precision_at_k_plain": 0.9,
+  "precision_at_k_filtered": 1.0,
+  "recall_at_k_vs_bruteforce": 0.8,
+  "latency_plain_ms_median": 24.269,
+  "latency_filtered_ms_median": 53.581,
+  "latency_other_filter_ms_median": 62.207,
+  "example": [
+    {
+      "item_id": 292,
+      "classname": "jackhammer",
+      "_distance": 0.0
+    },
+    {
+      "item_id": 313,
+      "classname": "jackhammer",
+      "_distance": 0.0358092226088047
+    },
+    {
+      "item_id": 300,
+      "classname": "jackhammer",
+      "_distance": 0.04509248211979866
+    },
+    {
+      "item_id": 280,
+      "classname": "jackhammer",
+      "_distance": 0.16672013700008392
+    },
+    {
+      "item_id": 316,
+      "classname": "jackhammer",
+      "_distance": 0.20742398500442505
+    }
+  ],
+  "examples": [
+    {
+      "query_item_id": 340,
+      "query_class": "siren",
+      "precision_at_k": 0.8,
+      "items": [
+        {
+          "item_id": 340,
+          "classname": "siren",
+          "distance": 0.0,
+          "relevant": true
+        },
+        {
+          "item_id": 321,
+          "classname": "siren",
+          "distance": 0.6052,
+          "relevant": true
+        },
+        {
+          "item_id": 339,
+          "classname": "siren",
+          "distance": 0.6084,
+          "relevant": true
+        },
+        {
+          "item_id": 57,
+          "classname": "car_horn",
+          "distance": 0.6205,
+          "relevant": false
+        },
+        {
+          "item_id": 328,
+          "classname": "siren",
+          "distance": 0.6403,
+          "relevant": true
+        }
+      ]
+    },
+    {
+      "query_item_id": 16,
+      "query_class": "air_conditioner",
+      "precision_at_k": 0.6,
+      "items": [
+        {
+          "item_id": 16,
+          "classname": "air_conditioner",
+          "distance": 0.0,
+          "relevant": true
+        },
+        {
+          "item_id": 26,
+          "classname": "air_conditioner",
+          "distance": 0.4319,
+          "relevant": true
+        },
+        {
+          "item_id": 12,
+          "classname": "air_conditioner",
+          "distance": 0.4688,
+          "relevant": true
+        },
+        {
+          "item_id": 321,
+          "classname": "siren",
+          "distance": 0.5174,
+          "relevant": false
+        },
+        {
+          "item_id": 288,
+          "classname": "jackhammer",
+          "distance": 0.5378,
+          "relevant": false
+        }
+      ]
+    },
+    {
+      "query_item_id": 144,
+      "query_class": "dog_bark",
+      "precision_at_k": 0.2,
+      "items": [
+        {
+          "item_id": 144,
+          "classname": "dog_bark",
+          "distance": 0.0,
+          "relevant": true
+        },
+        {
+          "item_id": 70,
+          "classname": "car_horn",
+          "distance": 0.3747,
+          "relevant": false
+        },
+        {
+          "item_id": 48,
+          "classname": "car_horn",
+          "distance": 0.3972,
+          "relevant": false
+        },
+        {
+          "item_id": 41,
+          "classname": "car_horn",
+          "distance": 0.4156,
+          "relevant": false
+        },
+        {
+          "item_id": 21,
+          "classname": "air_conditioner",
+          "distance": 0.5449,
+          "relevant": false
+        }
+      ]
+    }
+  ]
+}

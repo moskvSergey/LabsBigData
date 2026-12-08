@@ -1,3 +1,4 @@
+# Datasets and generated data (not committed)
 data/
 work/
 ml-32m/
@@ -5,24 +6,45 @@ ml-32m/
 *.zip
 *.avro
 *.parquet
+*.npy
 
+# Python
+__pycache__/
 pycache/
 *.pyc
 .ipynb_checkpoints/
 
+# Local environments
 .venv/
 venv/
+logs/
 
+# Spark leftovers
 spark-warehouse/
 metastore_db/
 derby.log
 
-# ЛР-6: воспроизводимые артефакты отчёта коммитим — они маленькие
-# и на них ссылается README (график снижения затрат, метрики, отчёты).
+# HuggingFace cache
+.hf-cache/
+
+# ---------------------------------------------------------------- report artifacts
+# Small reproducible artifacts referenced by the lab READMEs are committed.
 !lab6/data/sample_ratings.csv
 !lab6/work/
 !lab6/work/*.json
 !lab6/work/*.png
 
-# Временный дамп текста задания
+!lab7/work/
+!lab7/work/*.json
+!lab7/work/*.png
+!lab7/work/figures/*.png
+
+!lab8/work/
+!lab8/work/*.json
+!lab8/work/*.png
+!lab8/work/figures/*.png
+
+# Temporary task-text dumps
 _lab6_task.txt
+lab7_task.txt
+lab8_task.txt

@@ -1,0 +1,10 @@
+# ЛР-8. Данные не коммитим: их полностью воспроизводит src/mock_data.py (seed=42).
+data/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Отчёты прогона и графики — маленькие, на них ссылаются README и тесты
+!work/*.json
+!work/figures/
+!work/figures/*.png

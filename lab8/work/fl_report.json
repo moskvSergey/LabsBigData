@@ -1,0 +1,37 @@
+{
+  "backend": "numpy FedAvg (эквивалент Flower FedAvg; flwr установлен: True)",
+  "clients": 3,
+  "rounds": 5,
+  "history": [
+    {
+      "round": 1,
+      "holdout_auc": 0.7857
+    },
+    {
+      "round": 2,
+      "holdout_auc": 0.7858
+    },
+    {
+      "round": 3,
+      "holdout_auc": 0.7856
+    },
+    {
+      "round": 4,
+      "holdout_auc": 0.7856
+    },
+    {
+      "round": 5,
+      "holdout_auc": 0.7856
+    }
+  ],
+  "federated_auc": 0.7856,
+  "centralised_auc": 0.7857,
+  "synthetic_auc": 0.6508,
+  "federated_vs_centralised": -0.0,
+  "note": "Наружу передаются только параметры модели; локальные записи не покидают клиента.",
+  "data_never_leaves_client": true,
+  "comparison": {
+    "synthetic": "нужен артефакт-датасет: подходит для публикации и бенчмарков",
+    "federated": "нужна модель: подходит, когда данные нельзя вывозить вовсе"
+  }
+}

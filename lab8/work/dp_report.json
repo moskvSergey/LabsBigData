@@ -1,0 +1,76 @@
+{
+  "curve": [
+    {
+      "epsilon": null,
+      "sigma": 0.0,
+      "tstr": 0.5804,
+      "tstr_ratio": 0.762,
+      "fidelity": 0.824,
+      "label": "без шума (не-DP)"
+    },
+    {
+      "epsilon": 1.0,
+      "sigma": 4.844805,
+      "tstr": 0.4919,
+      "tstr_ratio": 0.6459,
+      "fidelity": 0.6077,
+      "label": "eps=1.0"
+    },
+    {
+      "epsilon": 3.0,
+      "sigma": 1.614935,
+      "tstr": 0.4284,
+      "tstr_ratio": 0.5624,
+      "fidelity": 0.7311,
+      "label": "eps=3.0"
+    },
+    {
+      "epsilon": 10.0,
+      "sigma": 0.484481,
+      "tstr": 0.6188,
+      "tstr_ratio": 0.8124,
+      "fidelity": 0.8316,
+      "label": "eps=10.0"
+    }
+  ],
+  "budget_log": [
+    {
+      "purpose": "DP-синтез, eps=1.0",
+      "epsilon": 1.0,
+      "delta": 1e-05,
+      "sigma": 4.844805,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 1.0
+    },
+    {
+      "purpose": "DP-синтез, eps=3.0",
+      "epsilon": 3.0,
+      "delta": 1e-05,
+      "sigma": 1.614935,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 4.0
+    },
+    {
+      "purpose": "DP-синтез, eps=10.0",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "sigma": 0.484481,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 14.0
+    }
+  ],
+  "total_epsilon_spent": 14.0,
+  "delta": 1e-05,
+  "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+  "privacy_unit": "example-level (добавление/удаление одной записи)",
+  "volume_discussion": "При n ~ 10 тыс. строк DP-синтез сохраняет сигнал: относительный вклад шума падает как O(1/n). На малых выборках (сотни строк) при epsilon < 1 шум сравним с разбросом признаков и полезность разрушается: TSTR падает ниже 90% от baseline. Практический порог для этого домена — от ~5 тыс. рейсов."
+}

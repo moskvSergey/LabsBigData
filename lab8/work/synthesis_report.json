@@ -1,0 +1,53 @@
+{
+  "rows": 6000,
+  "generators": {
+    "gaussian_copula": {
+      "train_sec": 7.22,
+      "rows": 6000,
+      "fidelity": {
+        "overall_score": 0.824,
+        "properties": {
+          "Column Shapes": 0.8946,
+          "Column Pair Trends": 0.7534
+        }
+      },
+      "pii_overlap": {
+        "columns_checked": [
+          "ship_date",
+          "cargo_type"
+        ],
+        "overlapping_columns": [],
+        "matches": 0,
+        "examples": {},
+        "passed": true
+      },
+      "target_rate_real": 0.098,
+      "target_rate_synthetic": 0.0958
+    },
+    "ctgan": {
+      "train_sec": 42.42,
+      "rows": 6000,
+      "fidelity": {
+        "overall_score": 0.728,
+        "properties": {
+          "Column Shapes": 0.8405,
+          "Column Pair Trends": 0.6154
+        }
+      },
+      "pii_overlap": {
+        "columns_checked": [
+          "ship_date",
+          "cargo_type"
+        ],
+        "overlapping_columns": [],
+        "matches": 0,
+        "examples": {},
+        "passed": true
+      },
+      "target_rate_real": 0.098,
+      "target_rate_synthetic": 0.2498
+    }
+  },
+  "chosen": "gaussian_copula",
+  "reason": "Выбран gaussian_copula: оценка fidelity выше (0.8240 против 0.7280), время обучения 7.2 с. CTGAN на смешанных типах обычно точнее, но платит временем обучения."
+}

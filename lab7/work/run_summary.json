@@ -1,0 +1,29 @@
+{
+  "timings": {
+    "metadata_sec": 0.2,
+    "preprocess_sec": 38.3,
+    "decode_sec": 19.0,
+    "encode_sec": 752.8
+  },
+  "rows": 400,
+  "gain": {
+    "auc_tabular": 0.7969,
+    "auc_audio": 0.9928,
+    "auc_both": 0.9935,
+    "best_single": 0.9928,
+    "best_single_name": "аудио",
+    "gain_abs": 0.0007,
+    "gain_rel_pct": 0.07
+  },
+  "split": {
+    "train_rows": 320,
+    "test_rows": 80,
+    "train_clips": 243,
+    "test_clips": 60,
+    "clip_overlap": 0,
+    "train_target_rate": 0.4,
+    "test_target_rate": 0.4,
+    "train_classes": 10,
+    "test_classes": 10
+  }
+}

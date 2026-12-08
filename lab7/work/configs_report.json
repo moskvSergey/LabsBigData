@@ -1,0 +1,89 @@
+{
+  "configs": [
+    {
+      "name": "только таблица",
+      "n_features": 8,
+      "roc_auc": 0.7968750000000001,
+      "average_precision": 0.7468725822113156,
+      "f1": 0.647887323943662,
+      "fit_sec": 1.832,
+      "seed": 42,
+      "config": "tabular"
+    },
+    {
+      "name": "только аудио",
+      "n_features": 512,
+      "roc_auc": 0.9928385416666666,
+      "average_precision": 0.9898011708043433,
+      "f1": 0.9333333333333333,
+      "fit_sec": 26.116,
+      "seed": 42,
+      "config": "audio"
+    },
+    {
+      "name": "обе модальности",
+      "n_features": 520,
+      "roc_auc": 0.9934895833333333,
+      "average_precision": 0.9905614605102753,
+      "f1": 0.9152542372881356,
+      "fit_sec": 32.212,
+      "seed": 42,
+      "config": "both"
+    }
+  ],
+  "gain": {
+    "auc_tabular": 0.7969,
+    "auc_audio": 0.9928,
+    "auc_both": 0.9935,
+    "best_single": 0.9928,
+    "best_single_name": "аудио",
+    "gain_abs": 0.0007,
+    "gain_rel_pct": 0.07
+  },
+  "stability": [
+    {
+      "auc_tabular": 0.7969,
+      "auc_audio": 0.9928,
+      "auc_both": 0.9935,
+      "best_single": 0.9928,
+      "best_single_name": "аудио",
+      "gain_abs": 0.0007,
+      "gain_rel_pct": 0.07,
+      "seed": 42
+    },
+    {
+      "auc_tabular": 0.791,
+      "auc_audio": 0.9896,
+      "auc_both": 0.9902,
+      "best_single": 0.9896,
+      "best_single_name": "аудио",
+      "gain_abs": 0.0007,
+      "gain_rel_pct": 0.07,
+      "seed": 43
+    },
+    {
+      "auc_tabular": 0.7773,
+      "auc_audio": 0.9883,
+      "auc_both": 0.9889,
+      "best_single": 0.9883,
+      "best_single_name": "аудио",
+      "gain_abs": 0.0007,
+      "gain_rel_pct": 0.07,
+      "seed": 44
+    }
+  ],
+  "stability_gain_min": 0.0007,
+  "stability_gain_max": 0.0007,
+  "stability_conclusion_stable": true,
+  "split": {
+    "train_rows": 320,
+    "test_rows": 80,
+    "train_clips": 243,
+    "test_clips": 60,
+    "clip_overlap": 0,
+    "train_target_rate": 0.4,
+    "test_target_rate": 0.4,
+    "train_classes": 10,
+    "test_classes": 10
+  }
+}

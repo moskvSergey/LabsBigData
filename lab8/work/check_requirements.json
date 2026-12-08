@@ -1,0 +1,151 @@
+{
+  "checks_total": 27,
+  "checks_failed": 1,
+  "success_ratio": 0.963,
+  "metrics_ready": true,
+  "artifacts_present": [
+    "pii_report.json",
+    "anonymity_report.json",
+    "synthesis_report.json",
+    "dp_report.json",
+    "evaluation_report.json",
+    "fl_report.json"
+  ],
+  "results": [
+    {
+      "check": "README с вариантом и сценарием",
+      "ok": true,
+      "detail": "Оформление"
+    },
+    {
+      "check": "requirements.txt с версиями",
+      "ok": true,
+      "detail": "Оформление"
+    },
+    {
+      "check": "dataset card",
+      "ok": true,
+      "detail": "Часть 6"
+    },
+    {
+      "check": "ноутбук отчёта",
+      "ok": true,
+      "detail": "Оформление"
+    },
+    {
+      "check": "Часть 1: генерация мок-данных",
+      "ok": true,
+      "detail": "Часть 1"
+    },
+    {
+      "check": "Часть 1: PII-детекторы",
+      "ok": true,
+      "detail": "Часть 1"
+    },
+    {
+      "check": "Часть 2: k-anonymity",
+      "ok": true,
+      "detail": "Часть 2"
+    },
+    {
+      "check": "Часть 3-4: синтез и DP",
+      "ok": true,
+      "detail": "Часть 3-4"
+    },
+    {
+      "check": "Часть 4: бюджет приватности",
+      "ok": true,
+      "detail": "Часть 4"
+    },
+    {
+      "check": "Часть 5: оценка и атаки",
+      "ok": true,
+      "detail": "Часть 5"
+    },
+    {
+      "check": "Часть 6: федеративная симуляция",
+      "ok": true,
+      "detail": "Часть 6"
+    },
+    {
+      "check": "seed зафиксирован",
+      "ok": true,
+      "detail": "Оформление"
+    },
+    {
+      "check": "кастомные распознаватели РФ (СНИЛС, ИНН)",
+      "ok": true,
+      "detail": "Часть 1"
+    },
+    {
+      "check": "контрольная сумма СНИЛС",
+      "ok": true,
+      "detail": "Часть 1"
+    },
+    {
+      "check": "ARX отличается от pip-пакета",
+      "ok": true,
+      "detail": "Часть 2"
+    },
+    {
+      "check": "данные не коммитятся",
+      "ok": true,
+      "detail": "Оформление"
+    },
+    {
+      "check": "Гейт: Прямые совпадения PII",
+      "ok": true,
+      "detail": "0 (порог 0)"
+    },
+    {
+      "check": "Гейт: Редкие комбинации (count 1-2)",
+      "ok": true,
+      "detail": "0 (порог 0)"
+    },
+    {
+      "check": "Гейт: Singling-out риск",
+      "ok": true,
+      "detail": "0.0 (порог <= контроль)"
+    },
+    {
+      "check": "Гейт: Linkability риск",
+      "ok": true,
+      "detail": "0.0 (порог <= контроль)"
+    },
+    {
+      "check": "Гейт: Inference риск",
+      "ok": true,
+      "detail": "0.0 (порог <= контроль)"
+    },
+    {
+      "check": "Гейт: Utility (TSTR)",
+      "ok": false,
+      "detail": "76.2% (порог >= 90% baseline)"
+    },
+    {
+      "check": "Гейт: Полнота групп",
+      "ok": true,
+      "detail": "100% (порог >= 80%)"
+    },
+    {
+      "check": "Гейт: Fairness разрыв",
+      "ok": true,
+      "detail": "0.0816 (порог <= 0.15)"
+    },
+    {
+      "check": "DP-отчёт в форме (epsilon, delta, единица, accountant)",
+      "ok": true,
+      "detail": "accountant=GaussianMechanism (analytic, RDP-style calibration)"
+    },
+    {
+      "check": "Журнал бюджета непустой",
+      "ok": true,
+      "detail": "операций: 3"
+    },
+    {
+      "check": "Кривая полезности по epsilon построена",
+      "ok": true,
+      "detail": "точки: [None, 1.0, 3.0, 10.0]"
+    }
+  ]
+}

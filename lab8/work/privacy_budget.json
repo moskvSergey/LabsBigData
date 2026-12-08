@@ -1,0 +1,41 @@
+{
+  "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+  "unit": "example-level (добавление/удаление одной записи)",
+  "delta": 1e-05,
+  "epsilon_total": 14.0,
+  "log": [
+    {
+      "purpose": "DP-синтез, eps=1.0",
+      "epsilon": 1.0,
+      "delta": 1e-05,
+      "sigma": 4.844805,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 1.0
+    },
+    {
+      "purpose": "DP-синтез, eps=3.0",
+      "epsilon": 3.0,
+      "delta": 1e-05,
+      "sigma": 1.614935,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 4.0
+    },
+    {
+      "purpose": "DP-синтез, eps=10.0",
+      "epsilon": 10.0,
+      "delta": 1e-05,
+      "sigma": 0.484481,
+      "sensitivity": 1.0,
+      "unit": "example-level (добавление/удаление одной записи)",
+      "accountant": "GaussianMechanism (analytic, RDP-style calibration)",
+      "steps": 1,
+      "running_total_epsilon": 14.0
+    }
+  ]
+}

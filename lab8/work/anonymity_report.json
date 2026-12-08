@@ -1,0 +1,200 @@
+{
+  "before": {
+    "quasi_identifiers": [
+      "experience_years",
+      "license_class",
+      "home_city",
+      "rating"
+    ],
+    "rows": 750,
+    "combinations": 749,
+    "k_min": 1,
+    "k_mean": 1.0,
+    "count_le_2": 749,
+    "singletons": 748,
+    "share_in_rare": 1.0,
+    "rows_in_rare": 750
+  },
+  "attack_before": {
+    "found": true,
+    "combination": {
+      "experience_years": "0",
+      "license_class": "B",
+      "home_city": "Красноярск",
+      "rating": 3.52
+    },
+    "count": 1,
+    "total_rare_combinations": 749,
+    "total_rows_in_rare": 750,
+    "identified": [
+      {
+        "driver_id": 733,
+        "experience_years": 0,
+        "rating": 3.52,
+        "home_city": "Красноярск",
+        "license_class": "B"
+      }
+    ],
+    "comment": "Комбинация встречается 1 раз — субъект выделяется без ФИО и телефона."
+  },
+  "chosen_generalisation": {
+    "experience_buckets": 8,
+    "rating_buckets": 5,
+    "experience_edges": [
+      0.0,
+      4.375,
+      8.75,
+      13.125,
+      17.5,
+      21.875,
+      26.25,
+      30.625,
+      35.0
+    ],
+    "rating_edges": [
+      3.0,
+      3.4,
+      3.8,
+      4.2,
+      4.6,
+      5.0
+    ],
+    "quasi_identifiers": [
+      "experience_bucket",
+      "home_city"
+    ]
+  },
+  "after": {
+    "quasi_identifiers": [
+      "experience_bucket",
+      "home_city"
+    ],
+    "rows": 750,
+    "combinations": 48,
+    "k_min": 5,
+    "k_mean": 15.62,
+    "count_le_2": 0,
+    "singletons": 0,
+    "share_in_rare": 0.0,
+    "rows_in_rare": 0
+  },
+  "attack_after": {
+    "found": false,
+    "reason": "нет комбинаций с count <= 2",
+    "total_rare_combinations": 0,
+    "total_rows_in_rare": 0
+  },
+  "information_loss": 0.1625,
+  "information_loss_detail": {
+    "experience_years": 0.125,
+    "rating": 0.2,
+    "mean": 0.1625
+  },
+  "curves": {
+    "variants": [
+      {
+        "вариант": "без обобщения",
+        "интервалов_стажа": 0,
+        "интервалов_рейтинга": 0,
+        "k_min": 1,
+        "комбинаций": 199,
+        "count<=2": 79,
+        "одиночек": 34,
+        "information_loss_mean": 0.0
+      },
+      {
+        "вариант": "стаж 8 × рейтинг 4",
+        "интервалов_стажа": 8,
+        "интервалов_рейтинга": 4,
+        "k_min": 5,
+        "комбинаций": 48,
+        "count<=2": 0,
+        "одиночек": 0,
+        "information_loss_mean": 0.1875
+      },
+      {
+        "вариант": "стаж 6 × рейтинг 3",
+        "интервалов_стажа": 6,
+        "интервалов_рейтинга": 3,
+        "k_min": 8,
+        "комбинаций": 36,
+        "count<=2": 0,
+        "одиночек": 0,
+        "information_loss_mean": 0.25
+      },
+      {
+        "вариант": "стаж 4 × рейтинг 3",
+        "интервалов_стажа": 4,
+        "интервалов_рейтинга": 3,
+        "k_min": 15,
+        "комбинаций": 24,
+        "count<=2": 0,
+        "одиночек": 0,
+        "information_loss_mean": 0.2916
+      },
+      {
+        "вариант": "стаж 3 × рейтинг 2",
+        "интервалов_стажа": 3,
+        "интервалов_рейтинга": 2,
+        "k_min": 26,
+        "комбинаций": 18,
+        "count<=2": 0,
+        "одиночек": 0,
+        "information_loss_mean": 0.4166
+      },
+      {
+        "вариант": "стаж 2 × рейтинг 2",
+        "интервалов_стажа": 2,
+        "интервалов_рейтинга": 2,
+        "k_min": 40,
+        "комбинаций": 12,
+        "count<=2": 0,
+        "одиночек": 0,
+        "information_loss_mean": 0.5
+      }
+    ],
+    "auto": [
+      {
+        "target_k": 2,
+        "достигнут_k_min": 40,
+        "интервалов_стажа": 2,
+        "интервалов_рейтинга": 1,
+        "information_loss_mean": 0.75,
+        "count<=2": 0,
+        "достигнуто": true
+      },
+      {
+        "target_k": 5,
+        "достигнут_k_min": 40,
+        "интервалов_стажа": 2,
+        "интервалов_рейтинга": 1,
+        "information_loss_mean": 0.75,
+        "count<=2": 0,
+        "достигнуто": true
+      },
+      {
+        "target_k": 10,
+        "достигнут_k_min": 40,
+        "интервалов_стажа": 2,
+        "интервалов_рейтинга": 1,
+        "information_loss_mean": 0.75,
+        "count<=2": 0,
+        "достигнуто": true
+      },
+      {
+        "target_k": "максимум",
+        "достигнут_k_min": 40,
+        "интервалов_стажа": 2,
+        "интервалов_рейтинга": 1,
+        "information_loss_mean": 0.75,
+        "comment": "предельный уровень защиты: стаж и рейтинг обобщены максимально грубо"
+      }
+    ]
+  },
+  "pycanon": {
+    "available": true,
+    "version": "1.3.6",
+    "k_anonymity": 1.0
+  },
+  "k_choice_reason": "Выбран k = 5. До обобщения находятся комбинации, указывающие на конкретных водителей (одиночки и пары), поэтому «убрать ФИО» защитой не является. После обобщения стажа и рейтинга редкие комбинации исчезают. Дальнейший рост k защищает сильнее, но превращает рейтинг в две-три группы, и полезность для предсказания задержек падает: разница между водителями перестаёт различаться."
+}

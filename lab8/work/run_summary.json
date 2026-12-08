@@ -1,0 +1,67 @@
+{
+  "variant": 8,
+  "domain": "логистика",
+  "scenario": "Публикация датасета для сообщества",
+  "n_shipments": 6000,
+  "timings": {
+    "mock_data_sec": 2.69,
+    "pii_sec": 42.94,
+    "anonymity_sec": 0.49,
+    "synthesis_sec": 66.59,
+    "multi_table_sec": 106.77,
+    "dp_sec": 41.53,
+    "evaluation_sec": 13.68,
+    "fl_sec": 0.45
+  },
+  "relations_ok": true,
+  "delay_rate": 0.098,
+  "pii": {
+    "injected": 450,
+    "precision": 1.0,
+    "recall": 0.96,
+    "direct_matches": 0,
+    "presidio": true
+  },
+  "anonymity": {
+    "k_min_before": 1,
+    "k_min_after": 5,
+    "rare_before": 749,
+    "rare_after": 0,
+    "information_loss": 0.1625
+  },
+  "synthesis": {
+    "chosen": "gaussian_copula",
+    "fidelity": 0.824,
+    "ctgan_fidelity": 0.7218,
+    "multi_table": true
+  },
+  "dp": {
+    "epsilons": [
+      null,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "tstr_ratio": [
+      0.762,
+      0.6459,
+      0.5624,
+      0.8124
+    ],
+    "total_epsilon": 14.0,
+    "accountant": "GaussianMechanism (analytic, RDP-style calibration)"
+  },
+  "evaluation": {
+    "gates_passed": 7,
+    "gates_total": 8,
+    "tstr_ratio_pct": 76.2,
+    "dcr_mean": 0.7196,
+    "membership_auc": 0.9554,
+    "publishable": false
+  },
+  "fl": {
+    "federated_auc": 0.7856,
+    "centralised_auc": 0.7857,
+    "clients": 3
+  }
+}

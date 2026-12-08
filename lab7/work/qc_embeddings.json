@@ -1,0 +1,315 @@
+{
+  "embedding_dim": 512,
+  "vectors": 400,
+  "normalized_ok": true,
+  "norm_mean": 1.0,
+  "pca": {
+    "figure": "C:\\labs\\LabsBigData\\lab7\\work\\figures\\pca_classes.png",
+    "explained_variance_2d": 0.2596331536769867,
+    "explained_variance_50d": 0.950951099395752,
+    "points": 400
+  },
+  "neighbours": {
+    "k": 5,
+    "examples": [
+      {
+        "item_id": 307,
+        "classname": "jackhammer",
+        "neighbours": [
+          {
+            "item_id": 287,
+            "classname": "jackhammer",
+            "cosine": 0.9608
+          },
+          {
+            "item_id": 280,
+            "classname": "jackhammer",
+            "cosine": 0.9449
+          },
+          {
+            "item_id": 293,
+            "classname": "jackhammer",
+            "cosine": 0.9436
+          },
+          {
+            "item_id": 316,
+            "classname": "jackhammer",
+            "cosine": 0.8868
+          },
+          {
+            "item_id": 318,
+            "classname": "jackhammer",
+            "cosine": 0.886
+          }
+        ],
+        "label_agreement": 1.0
+      },
+      {
+        "item_id": 175,
+        "classname": "drilling",
+        "neighbours": [
+          {
+            "item_id": 178,
+            "classname": "drilling",
+            "cosine": 0.6836
+          },
+          {
+            "item_id": 49,
+            "classname": "car_horn",
+            "cosine": 0.5993
+          },
+          {
+            "item_id": 63,
+            "classname": "car_horn",
+            "cosine": 0.591
+          },
+          {
+            "item_id": 387,
+            "classname": "street_music",
+            "cosine": 0.5731
+          },
+          {
+            "item_id": 173,
+            "classname": "drilling",
+            "cosine": 0.5668
+          }
+        ],
+        "label_agreement": 0.4
+      },
+      {
+        "item_id": 260,
+        "classname": "gun_shot",
+        "neighbours": [
+          {
+            "item_id": 278,
+            "classname": "gun_shot",
+            "cosine": 0.9067
+          },
+          {
+            "item_id": 244,
+            "classname": "gun_shot",
+            "cosine": 0.8782
+          },
+          {
+            "item_id": 248,
+            "classname": "gun_shot",
+            "cosine": 0.8147
+          },
+          {
+            "item_id": 245,
+            "classname": "gun_shot",
+            "cosine": 0.7974
+          },
+          {
+            "item_id": 250,
+            "classname": "gun_shot",
+            "cosine": 0.7778
+          }
+        ],
+        "label_agreement": 1.0
+      },
+      {
+        "item_id": 35,
+        "classname": "air_conditioner",
+        "neighbours": [
+          {
+            "item_id": 23,
+            "classname": "air_conditioner",
+            "cosine": 0.5711
+          },
+          {
+            "item_id": 143,
+            "classname": "dog_bark",
+            "cosine": 0.541
+          },
+          {
+            "item_id": 29,
+            "classname": "air_conditioner",
+            "cosine": 0.4901
+          },
+          {
+            "item_id": 134,
+            "classname": "dog_bark",
+            "cosine": 0.4495
+          },
+          {
+            "item_id": 22,
+            "classname": "air_conditioner",
+            "cosine": 0.4492
+          }
+        ],
+        "label_agreement": 0.6
+      },
+      {
+        "item_id": 173,
+        "classname": "drilling",
+        "neighbours": [
+          {
+            "item_id": 195,
+            "classname": "drilling",
+            "cosine": 0.8777
+          },
+          {
+            "item_id": 162,
+            "classname": "drilling",
+            "cosine": 0.8236
+          },
+          {
+            "item_id": 387,
+            "classname": "street_music",
+            "cosine": 0.7862
+          },
+          {
+            "item_id": 81,
+            "classname": "children_playing",
+            "cosine": 0.7109
+          },
+          {
+            "item_id": 361,
+            "classname": "street_music",
+            "cosine": 0.6872
+          }
+        ],
+        "label_agreement": 0.4
+      }
+    ],
+    "mean_label_agreement_shown": 0.6799999999999999,
+    "mean_label_agreement_all": 0.796
+  },
+  "text_retrieval": {
+    "per_class": {
+      "air_conditioner": {
+        "query": "the sound of an air conditioner humming",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "air_conditioner",
+          "air_conditioner",
+          "air_conditioner",
+          "air_conditioner",
+          "air_conditioner"
+        ]
+      },
+      "car_horn": {
+        "query": "a car horn honking in traffic",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "car_horn",
+          "car_horn",
+          "car_horn",
+          "car_horn",
+          "car_horn"
+        ]
+      },
+      "children_playing": {
+        "query": "children playing and shouting outside",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "children_playing",
+          "children_playing",
+          "children_playing",
+          "children_playing",
+          "children_playing"
+        ]
+      },
+      "dog_bark": {
+        "query": "a dog barking",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "dog_bark",
+          "dog_bark",
+          "dog_bark",
+          "dog_bark",
+          "dog_bark"
+        ]
+      },
+      "drilling": {
+        "query": "an electric drill boring into a wall",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "drilling",
+          "drilling",
+          "drilling",
+          "drilling",
+          "drilling"
+        ]
+      },
+      "engine_idling": {
+        "query": "a car engine idling",
+        "top_k": 5,
+        "hits": 4,
+        "precision_at_k": 0.8,
+        "top_items": [
+          "children_playing",
+          "engine_idling",
+          "engine_idling",
+          "engine_idling",
+          "engine_idling"
+        ]
+      },
+      "gun_shot": {
+        "query": "a gunshot",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "gun_shot",
+          "gun_shot",
+          "gun_shot",
+          "gun_shot",
+          "gun_shot"
+        ]
+      },
+      "jackhammer": {
+        "query": "a jackhammer breaking pavement",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "jackhammer",
+          "jackhammer",
+          "jackhammer",
+          "jackhammer",
+          "jackhammer"
+        ]
+      },
+      "siren": {
+        "query": "an ambulance siren wailing",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "siren",
+          "siren",
+          "siren",
+          "siren",
+          "siren"
+        ]
+      },
+      "street_music": {
+        "query": "street musicians playing music",
+        "top_k": 5,
+        "hits": 5,
+        "precision_at_k": 1.0,
+        "top_items": [
+          "street_music",
+          "street_music",
+          "street_music",
+          "street_music",
+          "street_music"
+        ]
+      }
+    },
+    "mean_precision_at_k": 0.9800000000000001,
+    "classes_evaluated": 10
+  }
+}

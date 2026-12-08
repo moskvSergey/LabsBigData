@@ -1,0 +1,35 @@
+{
+  "train_sec": 23.75,
+  "main_table_rows": 6000,
+  "tables_synthesised": [
+    "drivers",
+    "routes",
+    "shipments",
+    "vehicles"
+  ],
+  "tables_skipped": [
+    "payments"
+  ],
+  "skip_reason": "HMASynthesizer (open source) не поддерживает схемы с глубиной связей больше 2; исключение таблицы платежей снижает глубину до 2 при сохранении остальных связей",
+  "real_rows": {
+    "drivers": 750,
+    "vehicles": 600,
+    "routes": 8,
+    "shipments": 6000
+  },
+  "synthetic_rows": {
+    "routes": 8,
+    "shipments": 6000,
+    "drivers": 750,
+    "vehicles": 600
+  },
+  "integrity": {
+    "orphan_references": 0,
+    "details": {
+      "shipments.driver_id": 0,
+      "shipments.vehicle_id": 0,
+      "shipments.route_id": 0
+    }
+  },
+  "relational_preserved": true
+}
